@@ -1,0 +1,1400 @@
+{
+  "all-students": {
+    "result": [
+      {
+        "id": "s-1",
+        "name": "Анна",
+        "course": 2,
+        "rating": 4.5
+      },
+      {
+        "id": "s-2",
+        "name": "Мария",
+        "course": 1,
+        "rating": 4.1
+      },
+      {
+        "id": "s-3",
+        "name": "Олег",
+        "course": 3,
+        "rating": 4.8
+      },
+      {
+        "id": "s-4",
+        "name": "Илья",
+        "course": 2,
+        "rating": 4.7
+      },
+      {
+        "id": "s-5",
+        "name": "Дарья",
+        "course": 4,
+        "rating": null
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$s",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Student\""
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "id",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Id",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "name",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "course",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Course",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "rating",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Rating",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "discipline-names": {
+    "result": [
+      {
+        "value": "Алгоритмы"
+      },
+      {
+        "value": "Математика"
+      },
+      {
+        "value": "Базы данных"
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$d",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Discipline\""
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ValueProjection",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Name",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$d"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "students-course": {
+    "result": [
+      {
+        "id": "s-1",
+        "name": "Анна"
+      },
+      {
+        "id": "s-4",
+        "name": "Илья"
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$s",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Student\""
+            }
+          ]
+        },
+        {
+          "type": "Where",
+          "children": [
+            {
+              "type": "Binary",
+              "value": "Equal",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Course",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$s"
+                    }
+                  ]
+                },
+                {
+                  "type": "Literal",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "id",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Id",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "name",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "missing-rating": {
+    "result": [
+      {
+        "id": "s-5",
+        "name": "Дарья",
+        "rating": null
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$s",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Student\""
+            }
+          ]
+        },
+        {
+          "type": "Where",
+          "children": [
+            {
+              "type": "Binary",
+              "value": "Equal",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Rating",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$s"
+                    }
+                  ]
+                },
+                {
+                  "type": "Literal",
+                  "value": "null"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "id",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Id",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "name",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "rating",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Rating",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "contains-intel": {
+    "result": [
+      {
+        "name": "Intel Xeon"
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$p",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Processor\""
+            }
+          ]
+        },
+        {
+          "type": "Where",
+          "children": [
+            {
+              "type": "FunctionCall",
+              "value": "contains",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Name",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$p"
+                    }
+                  ]
+                },
+                {
+                  "type": "Literal",
+                  "value": "\"Intel\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "name",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$p"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "enrolled-students": {
+    "result": [
+      {
+        "student": "Анна",
+        "discipline": "Алгоритмы"
+      },
+      {
+        "student": "Олег",
+        "discipline": "Алгоритмы"
+      },
+      {
+        "student": "Илья",
+        "discipline": "Алгоритмы"
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$s",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Student\""
+            }
+          ]
+        },
+        {
+          "type": "ForClause",
+          "value": "$d",
+          "children": [
+            {
+              "type": "Step",
+              "value": "Outgoing",
+              "children": [
+                {
+                  "type": "Variable",
+                  "value": "$s"
+                },
+                {
+                  "type": "Literal",
+                  "value": "\"ENROLLED_IN\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Where",
+          "children": [
+            {
+              "type": "Binary",
+              "value": "Equal",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Code",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$d"
+                    }
+                  ]
+                },
+                {
+                  "type": "Literal",
+                  "value": "\"CS101\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "student",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "discipline",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$d"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "department-students": {
+    "result": [
+      {
+        "department": "ИУ5",
+        "student": "Анна"
+      },
+      {
+        "department": "ИУ9",
+        "student": "Дарья"
+      },
+      {
+        "department": "ИУ9",
+        "student": "Илья"
+      },
+      {
+        "department": "ИУ5",
+        "student": "Мария"
+      },
+      {
+        "department": "ИУ5",
+        "student": "Олег"
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$dep",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Department\""
+            }
+          ]
+        },
+        {
+          "type": "ForClause",
+          "value": "$s",
+          "children": [
+            {
+              "type": "Step",
+              "value": "Descendants",
+              "children": [
+                {
+                  "type": "Variable",
+                  "value": "$dep"
+                },
+                {
+                  "type": "Literal",
+                  "value": "\"Student\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "OrderBy",
+          "children": [
+            {
+              "type": "OrderItem",
+              "value": "ascending",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Name",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$s"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "department",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$dep"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "student",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "computer-specs": {
+    "result": [
+      {
+        "name": "Сервер ИУ5",
+        "processor": {
+          "name": "Intel Xeon"
+        },
+        "specs": {
+          "op": "Linux",
+          "hdd": 1000
+        }
+      },
+      {
+        "name": "Рабочая станция ИУ5",
+        "processor": {
+          "name": "AMD Ryzen"
+        },
+        "specs": {
+          "op": "Windows",
+          "hdd": 512
+        }
+      },
+      {
+        "name": "Сервер ИУ9",
+        "processor": {
+          "name": "Intel Xeon"
+        },
+        "specs": {
+          "op": "Linux",
+          "hdd": 2000
+        }
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$c",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Computer\""
+            }
+          ]
+        },
+        {
+          "type": "ForClause",
+          "value": "$p",
+          "children": [
+            {
+              "type": "Step",
+              "value": "Outgoing",
+              "children": [
+                {
+                  "type": "Variable",
+                  "value": "$c"
+                },
+                {
+                  "type": "Literal",
+                  "value": "\"USES_PROCESSOR\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "name",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$c"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "processor",
+                  "children": [
+                    {
+                      "type": "ObjectLiteral",
+                      "children": [
+                        {
+                          "type": "Field",
+                          "value": "name",
+                          "children": [
+                            {
+                              "type": "Property",
+                              "value": "Name",
+                              "children": [
+                                {
+                                  "type": "Variable",
+                                  "value": "$p"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "specs",
+                  "children": [
+                    {
+                      "type": "ObjectLiteral",
+                      "children": [
+                        {
+                          "type": "Field",
+                          "value": "op",
+                          "children": [
+                            {
+                              "type": "Property",
+                              "value": "Op",
+                              "children": [
+                                {
+                                  "type": "Variable",
+                                  "value": "$c"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Field",
+                          "value": "hdd",
+                          "children": [
+                            {
+                              "type": "Property",
+                              "value": "Hdd",
+                              "children": [
+                                {
+                                  "type": "Variable",
+                                  "value": "$c"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "top-rating": {
+    "result": [
+      {
+        "name": "Олег",
+        "rating": 4.8
+      },
+      {
+        "name": "Илья",
+        "rating": 4.7
+      },
+      {
+        "name": "Анна",
+        "rating": 4.5
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$s",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Student\""
+            }
+          ]
+        },
+        {
+          "type": "Where",
+          "children": [
+            {
+              "type": "Binary",
+              "value": "NotEqual",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Rating",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$s"
+                    }
+                  ]
+                },
+                {
+                  "type": "Literal",
+                  "value": "null"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "OrderBy",
+          "children": [
+            {
+              "type": "OrderItem",
+              "value": "descending",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Rating",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$s"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "name",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "rating",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Rating",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Limit",
+          "value": "3"
+        }
+      ]
+    },
+    "errors": []
+  },
+  "computer-storage": {
+    "result": [
+      {
+        "name": "Сервер ИУ9",
+        "storageMb": 2000000
+      },
+      {
+        "name": "Сервер ИУ5",
+        "storageMb": 1000000
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$c",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Computer\""
+            }
+          ]
+        },
+        {
+          "type": "LetClause",
+          "value": "$mb",
+          "children": [
+            {
+              "type": "Binary",
+              "value": "Multiply",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Hdd",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$c"
+                    }
+                  ]
+                },
+                {
+                  "type": "Literal",
+                  "value": "1000"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Where",
+          "children": [
+            {
+              "type": "Binary",
+              "value": "And",
+              "children": [
+                {
+                  "type": "Binary",
+                  "value": "Equal",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Server",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$c"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Literal",
+                      "value": "true"
+                    }
+                  ]
+                },
+                {
+                  "type": "Binary",
+                  "value": "GreaterOrEqual",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$mb"
+                    },
+                    {
+                      "type": "Literal",
+                      "value": "500000"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "OrderBy",
+          "children": [
+            {
+              "type": "OrderItem",
+              "value": "descending",
+              "children": [
+                {
+                  "type": "Variable",
+                  "value": "$mb"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "name",
+                  "children": [
+                    {
+                      "type": "Property",
+                      "value": "Name",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$c"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "storageMb",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$mb"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "rating-summary": {
+    "result": [
+      {
+        "total": 4,
+        "ratings": 18.1,
+        "lowest": 4.1,
+        "highest": 4.8
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$s",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Student\""
+            }
+          ]
+        },
+        {
+          "type": "Where",
+          "children": [
+            {
+              "type": "Binary",
+              "value": "NotEqual",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Rating",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$s"
+                    }
+                  ]
+                },
+                {
+                  "type": "Literal",
+                  "value": "null"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "total",
+                  "children": [
+                    {
+                      "type": "FunctionCall",
+                      "value": "count",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "ratings",
+                  "children": [
+                    {
+                      "type": "FunctionCall",
+                      "value": "sum",
+                      "children": [
+                        {
+                          "type": "Property",
+                          "value": "Rating",
+                          "children": [
+                            {
+                              "type": "Variable",
+                              "value": "$s"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "lowest",
+                  "children": [
+                    {
+                      "type": "FunctionCall",
+                      "value": "min",
+                      "children": [
+                        {
+                          "type": "Property",
+                          "value": "Rating",
+                          "children": [
+                            {
+                              "type": "Variable",
+                              "value": "$s"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "highest",
+                  "children": [
+                    {
+                      "type": "FunctionCall",
+                      "value": "max",
+                      "children": [
+                        {
+                          "type": "Property",
+                          "value": "Rating",
+                          "children": [
+                            {
+                              "type": "Variable",
+                              "value": "$s"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "empty-aggregate": {
+    "result": [
+      {
+        "total": 0,
+        "highest": null
+      }
+    ],
+    "ast": {
+      "type": "Query",
+      "children": [
+        {
+          "type": "ForClause",
+          "value": "$s",
+          "children": [
+            {
+              "type": "RootElements",
+              "value": "\"Student\""
+            }
+          ]
+        },
+        {
+          "type": "Where",
+          "children": [
+            {
+              "type": "Binary",
+              "value": "Equal",
+              "children": [
+                {
+                  "type": "Property",
+                  "value": "Course",
+                  "children": [
+                    {
+                      "type": "Variable",
+                      "value": "$s"
+                    }
+                  ]
+                },
+                {
+                  "type": "Literal",
+                  "value": "9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Return",
+          "children": [
+            {
+              "type": "ObjectProjection",
+              "children": [
+                {
+                  "type": "Field",
+                  "value": "total",
+                  "children": [
+                    {
+                      "type": "FunctionCall",
+                      "value": "count",
+                      "children": [
+                        {
+                          "type": "Variable",
+                          "value": "$s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Field",
+                  "value": "highest",
+                  "children": [
+                    {
+                      "type": "FunctionCall",
+                      "value": "max",
+                      "children": [
+                        {
+                          "type": "Property",
+                          "value": "Rating",
+                          "children": [
+                            {
+                              "type": "Variable",
+                              "value": "$s"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "errors": []
+  },
+  "unknown-variable": {
+    "errors": [
+      {
+        "message": "MQ300 · Unknown variable '$c'.",
+        "line": 2,
+        "column": 7,
+        "end": {
+          "line": 2,
+          "column": 9
+        }
+      }
+    ]
+  },
+  "unclosed-string": {
+    "errors": [
+      {
+        "message": "MQ100 · Unterminated string literal.",
+        "line": 1,
+        "column": 20,
+        "end": {
+          "line": 1,
+          "column": 29
+        }
+      }
+    ]
+  }
+}

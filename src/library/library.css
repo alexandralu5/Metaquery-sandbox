@@ -1,0 +1,158 @@
+@import '../ui/tabs.css';
+
+.mq-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+}
+.mq-library {
+  position: relative;
+  color: #172f30;
+  border: 1px solid #cdd9d4;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+/* Список не растягивает страницу: он прокручивается по высоте редактора. */
+.mq-library-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mq-library header {
+  padding: 11px 12px;
+  border-bottom: 1px solid #dce5df;
+}
+.mq-library-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+.mq-library ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mq-group h3 {
+  margin: 12px 10px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #566a63;
+}
+.mq-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.mq-item:hover {
+  background: #eef4f0;
+}
+.mq-item[aria-current] {
+  background: #e4f5eb;
+}
+.mq-item-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.mq-item-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #566a63;
+}
+.mq-item code {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font:
+    13px/1.45 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mq-changed {
+  flex: none;
+  font-size: 12px;
+  color: #8a4b08;
+}
+.mq-ok {
+  color: #155945;
+}
+.mq-failed,
+.mq-library .mq-danger {
+  color: #982120;
+}
+.mq-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 0 10px 8px;
+}
+.mq-item-actions button {
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: #155945;
+  cursor: pointer;
+}
+.mq-item-actions button:hover {
+  text-decoration: underline;
+}
+.mq-name-form {
+  display: flex;
+  gap: 6px;
+  padding: 4px 2px 8px;
+}
+.mq-name-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #b4c4bd;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+}
+.mq-name-form button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--metaquery-accent, #216853);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mq-name-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.mq-hint {
+  margin: 8px 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #566a63;
+}
+@media (max-width: 1100px) {
+  .mq-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mq-library {
+    height: 300px;
+  }
+}

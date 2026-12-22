@@ -1,5 +1,6 @@
 import { metaQueryPlugin } from './portal';
-import { initialQuery, useQueryStore } from './store/queryStore';
+import { useLibraryStore } from './store/libraryStore';
+import { initialQuery } from './store/queryStore';
 import { countQuery, invalidQuery } from './mocks/examples';
 
 const countStudents = `for $s in elements("Student")
@@ -7,7 +8,7 @@ return { total: count($s) }`;
 const unknownVariable = initialQuery.replace('$s.Course', '$c.Course');
 
 export default function App({ demo }: { demo: boolean }) {
-  const setQuery = useQueryStore((state) => state.setQuery);
+  const setQuery = useLibraryStore((state) => state.openQuick);
   return (
     <>
       <header className="topbar">
