@@ -15,8 +15,10 @@ const tabs = [
 
 type LibraryTab = (typeof tabs)[number]['value'];
 
-const initialTab = (source: SourceKey): LibraryTab =>
-  source === 'scratch' || source.startsWith('saved:') ? 'saved' : 'examples';
+function initialTab(source: SourceKey): LibraryTab {
+  if (source.startsWith('history:')) return 'history';
+  return source === 'scratch' || source.startsWith('saved:') ? 'saved' : 'examples';
+}
 
 export function LibraryPanel({ run }: { run: () => void }) {
   const [tab, setTab] = useState(() => initialTab(useLibraryStore.getState().active));

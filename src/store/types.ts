@@ -17,6 +17,8 @@ export interface HistoryEntry {
 /**
  * Откуда взят текст в редакторе:
  * `example:<id>` — каталог, `saved:<id>` — сохранённый запрос,
- * `quick:<текст>` — кнопка над редактором, `scratch` — свободный черновик.
+ * `history:<id>` — запуск из истории, `quick:<текст>` — кнопка над редактором или текст
+ * удалённого запроса, `scratch` — свободный черновик.
  */
-export type SourceKey = `example:${string}` | `saved:${string}` | `quick:${string}` | 'scratch';
+export type SourceKey =
+  `example:${string}` | `saved:${string}` | `history:${string}` | `quick:${string}` | 'scratch';

@@ -86,3 +86,33 @@ test('заглушка отвечает после остановки service wo
   await run(page);
   await expect(result(page).locator('pre')).toContainText('4.8');
 });
+
+test('повтор из истории и удаление открытого запроса не меняют черновик', async ({ page }) => {
+  await page.goto('/metaquery');
+  await run(page);
+  await expect(result(page).locator('pre')).toContainText('Анна');
+  const panel = library(page);
+  const openDraft = async () => {
+    await panel.getByRole('tab', { name: 'Сохранённые' }).click();
+    await panel.getByRole('button', { name: /^Черновик/ }).click();
+  };
+  await openDraft();
+  await editor(page).press('Control+Home');
+  await page.keyboard.type('важный текст');
+
+  await panel.getByRole('tab', { name: 'История' }).click();
+  await panel.getByRole('button', { name: 'Повторить' }).click();
+  await expect(result(page).locator('pre')).toContainText('Анна');
+  await openDraft();
+  await expect(code(page)).toContainText('важный');
+
+  await panel.getByRole('tab', { name: 'Примеры' }).click();
+  await panel.getByRole('button', { name: /Все студенты/ }).click();
+  await panel.getByRole('tab', { name: 'Сохранённые' }).click();
+  await panel.getByLabel('Название запроса').fill('Временный');
+  await panel.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await panel.getByRole('button', { name: 'Удалить' }).click();
+  await expect(code(page)).toContainText('$s.Rating');
+  await openDraft();
+  await expect(code(page)).toContainText('важный');
+});

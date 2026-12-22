@@ -71,6 +71,22 @@ describe('сохранённые запросы', () => {
   });
 });
 
+describe('удаление открытого запроса', () => {
+  it('не заменяет занятый черновик и сохраняет текст в редакторе после перезагрузки', async () => {
+    library().open('scratch');
+    type('мой черновик');
+    library().open('example:students-course');
+    library().saveCurrent('Запрос');
+    type('return 2');
+    library().removeSaved(library().saved[0].id);
+    expect(text()).toBe('return 2');
+    await useLibraryStore.persist.rehydrate();
+    expect(text()).toBe('return 2');
+    library().open('scratch');
+    expect(text()).toBe('мой черновик');
+  });
+});
+
 describe('история', () => {
   it('хранит последние запуски, новые сверху', () => {
     for (let i = 0; i < historyLimit + 3; i++) {
@@ -82,13 +98,61 @@ describe('история', () => {
     expect(library().history).toEqual([]);
   });
 
-  it('открывает запуск в черновике и не трогает правки примера', () => {
+  it('открывает и повторяет запуск, не трогая черновик и правки примера', () => {
     library().addRun({ query: 'return 5', ok: true, summary: 'Выполнен' });
     type('return 1');
-    library().openFromHistory(library().history[0]);
+    library().open('scratch');
+    type('мой черновик');
+    library().open(`history:${library().history[0].id}`);
     expect(text()).toBe('return 5');
+    library().open('scratch');
+    expect(text()).toBe('мой черновик');
     library().open('example:students-course');
     expect(text()).toBe('return 1');
+  });
+
+  it('хранит правки запуска отдельно и возвращает исходный текст', () => {
+    library().addRun({ query: 'return 5', ok: true, summary: 'Выполнен' });
+    const source = `history:${library().history[0].id}` as const;
+    library().open(source);
+    type('return 6');
+    library().open('scratch');
+    library().open(source);
+    expect(text()).toBe('return 6');
+    expect(library().history[0].query).toBe('return 5');
+    library().revert(source);
+    expect(text()).toBe('return 5');
+  });
+
+  it('не вытесняет открытые и изменённые запуски', () => {
+    library().addRun({ query: 'изменён', ok: true, summary: '' });
+    const changed = library().history[0].id;
+    library().open(`history:${changed}`);
+    type('правка');
+    library().addRun({ query: 'открыт', ok: true, summary: '' });
+    library().open(`history:${library().history[0].id}`);
+    for (let i = 0; i < historyLimit; i++) {
+      library().addRun({ query: `return ${i}`, ok: true, summary: '' });
+    }
+    expect(library().history.map((entry) => entry.query)).toEqual(
+      expect.arrayContaining(['открыт', 'изменён']),
+    );
+    library().open('scratch');
+    library().open(`history:${changed}`);
+    expect(text()).toBe('правка');
+  });
+
+  it('при очистке оставляет открытый текст в редакторе и не меняет черновик', () => {
+    library().addRun({ query: 'return 5', ok: true, summary: 'Выполнен' });
+    library().open('scratch');
+    type('мой черновик');
+    library().open(`history:${library().history[0].id}`);
+    type('return 6');
+    library().clearHistory();
+    expect(library().history).toEqual([]);
+    expect(text()).toBe('return 6');
+    library().open('scratch');
+    expect(text()).toBe('мой черновик');
   });
 });
 

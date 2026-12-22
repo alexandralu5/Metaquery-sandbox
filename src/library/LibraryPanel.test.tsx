@@ -58,6 +58,12 @@ it('записывает каждый запуск один раз и повто
   expect(screen.getByText('Строк: 2')).toBeTruthy();
   click('Повторить');
   expect(run).toHaveBeenCalledTimes(1);
+
+  // Изменённый запуск нельзя повторить, пока правки не отменены.
+  act(() => useQueryStore.getState().setQuery('return 2'));
+  expect(screen.queryByRole('button', { name: 'Повторить' })).toBeNull();
+  click('Вернуть исходный');
+  expect(text()).toBe('return 1');
 });
 
 it('кратко описывает итог запуска', () => {

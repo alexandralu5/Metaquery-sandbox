@@ -19,7 +19,6 @@ interface LibraryData {
 interface LibraryState extends LibraryData {
   open: (source: SourceKey) => void;
   openQuick: (text: string) => void;
-  openFromHistory: (entry: HistoryEntry) => void;
   revert: (source: SourceKey) => void;
   saveCurrent: (name: string) => void;
   updateSaved: (id: string) => void;
@@ -35,24 +34,45 @@ const sameText = (a: string, b: string) =>
   a.replaceAll('\r\n', '\n') === b.replaceAll('\r\n', '\n');
 
 /** Исходный текст источника или undefined, если источника больше нет. */
-function originalText(source: SourceKey, saved: SavedQuery[]) {
+function originalText(
+  source: SourceKey,
+  { saved, history }: Pick<LibraryData, 'saved' | 'history'>,
+) {
   if (source === 'scratch') return '';
   const separator = source.indexOf(':');
   const kind = source.slice(0, separator);
   const value = source.slice(separator + 1);
   if (kind === 'quick') return value;
-  const list: { id: string; query: string }[] = kind === 'saved' ? saved : examples;
+  const list: { id: string; query: string }[] =
+    kind === 'saved' ? saved : kind === 'history' ? history : examples;
   return list.find((item) => item.id === value)?.query;
 }
 
 function withDraft(state: LibraryData, source: SourceKey, text: string | undefined) {
   const drafts = { ...state.drafts };
-  if (text === undefined || sameText(text, originalText(source, state.saved) ?? '')) {
+  if (text === undefined || sameText(text, originalText(source, state) ?? '')) {
     delete drafts[source];
   } else {
     drafts[source] = text;
   }
   return drafts;
+}
+
+/** Оставляет последние запуски, а также открытый и изменённые: их текст нельзя потерять. */
+function trimHistory(history: HistoryEntry[], { active, drafts }: LibraryData) {
+  return history.filter(({ id }, index) => {
+    const source: SourceKey = `history:${id}`;
+    return index < historyLimit || source === active || source in drafts;
+  });
+}
+
+/**
+ * Оставляет в редакторе текст удалённого источника. Занятый черновик не заменяет:
+ * тогда текст становится самостоятельным источником.
+ */
+function detach(state: LibraryData, text: string): Pick<LibraryData, 'active' | 'drafts'> {
+  if ('scratch' in state.drafts) return { active: `quick:${text}`, drafts: state.drafts };
+  return { active: 'scratch', drafts: withDraft(state, 'scratch', text) };
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -72,7 +92,8 @@ export function restoreLibrary(value: unknown): LibraryData {
         (item) => hasStrings(item, ['id', 'query', 'summary']) && Number.isFinite(item.startedAt),
       ) as HistoryEntry[])
     : [];
-  const exists = (source: string) => originalText(source as SourceKey, saved) !== undefined;
+  const exists = (source: string) =>
+    originalText(source as SourceKey, { saved, history }) !== undefined;
   const drafts = isRecord(stored.drafts)
     ? (Object.fromEntries(
         Object.entries(stored.drafts).filter(
@@ -84,15 +105,16 @@ export function restoreLibrary(value: unknown): LibraryData {
     typeof stored.active === 'string' && exists(stored.active)
       ? (stored.active as SourceKey)
       : defaultSource;
-  return { active, drafts, saved, history: history.slice(0, historyLimit) };
+  const data = { active, drafts, saved, history };
+  return { ...data, history: trimHistory(history, data) };
 }
 
 export const useLibraryStore = create<LibraryState>()(
   persist(
     (set, get) => {
       const showInEditor = () => {
-        const { active, drafts, saved } = get();
-        useQueryStore.getState().setQuery(drafts[active] ?? originalText(active, saved) ?? '');
+        const { active, drafts } = get();
+        useQueryStore.getState().setQuery(drafts[active] ?? originalText(active, get()) ?? '');
       };
       const currentText = () => useQueryStore.getState().query;
 
@@ -109,13 +131,6 @@ export const useLibraryStore = create<LibraryState>()(
           // Повторное нажатие той же кнопки возвращает исходный текст.
           if (get().active === source) get().revert(source);
           else get().open(source);
-        },
-        openFromHistory: ({ query }) => {
-          set((state) => ({
-            active: 'scratch',
-            drafts: withDraft(state, 'scratch', query),
-          }));
-          showInEditor();
         },
         revert: (source) => {
           set((state) => ({ drafts: withDraft(state, source, undefined) }));
@@ -151,21 +166,23 @@ export const useLibraryStore = create<LibraryState>()(
             const drafts = withDraft(state, source, undefined);
             const saved = state.saved.filter((item) => item.id !== id);
             if (state.active !== source) return { saved, drafts };
-            // Текст открытого запроса остаётся в редакторе как черновик.
-            return {
-              saved,
-              active: 'scratch',
-              drafts: withDraft({ ...state, drafts }, 'scratch', currentText()),
-            };
+            return { saved, ...detach({ ...state, drafts }, currentText()) };
           }),
         addRun: (run) =>
           set((state) => ({
-            history: [{ ...run, id: createId(), startedAt: Date.now() }, ...state.history].slice(
-              0,
-              historyLimit,
+            history: trimHistory(
+              [{ ...run, id: createId(), startedAt: Date.now() }, ...state.history],
+              state,
             ),
           })),
-        clearHistory: () => set({ history: [] }),
+        clearHistory: () =>
+          set((state) => {
+            const drafts = Object.fromEntries(
+              Object.entries(state.drafts).filter(([source]) => !source.startsWith('history:')),
+            ) as LibraryData['drafts'];
+            if (!state.active.startsWith('history:')) return { history: [], drafts };
+            return { history: [], ...detach({ ...state, drafts }, currentText()) };
+          }),
       };
     },
     {
@@ -188,7 +205,7 @@ export const useLibraryStore = create<LibraryState>()(
 useQueryStore.subscribe(({ query }, previous) => {
   if (query === previous.query) return;
   const state = useLibraryStore.getState();
-  const known = state.drafts[state.active] ?? originalText(state.active, state.saved) ?? '';
+  const known = state.drafts[state.active] ?? originalText(state.active, state) ?? '';
   if (known === query) return;
   useLibraryStore.setState({ drafts: withDraft(state, state.active, query) });
 });
