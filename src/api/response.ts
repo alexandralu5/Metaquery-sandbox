@@ -1,7 +1,14 @@
-export interface QueryError {
-  message: string;
+interface Position {
   line: number;
   column: number;
+}
+
+export interface QueryError {
+  message: string;
+  line?: number;
+  column?: number;
+  end?: Position;
+  severity?: 'warning' | 'error';
 }
 
 export interface AstNode {

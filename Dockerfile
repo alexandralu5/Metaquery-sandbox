@@ -3,11 +3,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-ARG VITE_USE_MOCKS=false
 RUN npm run build
 
 FROM nginx:alpine
-ENV API_GATEWAY=http://api-gateway:8080
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80

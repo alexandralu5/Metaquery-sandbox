@@ -5,20 +5,29 @@ type Model = Pick<editor.ITextModel, 'getLineCount' | 'getLineMaxColumn' | 'getW
 
 export function toMarker(
   model: Model,
-  { message, line, column }: QueryError,
+  { message, line, column, end }: QueryError,
   severity: MarkerSeverity,
-): editor.IMarkerData {
+): editor.IMarkerData | null {
+  if (!line || !column) return null;
   const lineNumber = Math.min(line, model.getLineCount());
   const maxColumn = model.getLineMaxColumn(lineNumber);
   const startColumn = Math.min(column, Math.max(1, maxColumn - 1));
-  const word = model.getWordAtPosition({ lineNumber, column: startColumn });
-  const endColumn = Math.max(startColumn + 1, word?.endColumn ?? 0);
+  const endLineNumber = end
+    ? Math.min(model.getLineCount(), Math.max(lineNumber, end.line))
+    : lineNumber;
+  const endColumn =
+    end?.column ??
+    model.getWordAtPosition({ lineNumber, column: startColumn })?.endColumn ??
+    startColumn + 1;
   return {
     severity,
     message,
     startLineNumber: lineNumber,
-    endLineNumber: lineNumber,
+    endLineNumber,
     startColumn,
-    endColumn: Math.min(maxColumn, endColumn),
+    endColumn: Math.min(
+      model.getLineMaxColumn(endLineNumber),
+      endLineNumber === lineNumber ? Math.max(startColumn + 1, endColumn) : endColumn,
+    ),
   };
 }

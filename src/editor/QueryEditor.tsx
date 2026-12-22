@@ -30,7 +30,17 @@ export function QueryEditor({ run, errors, isPending }: QueryEditorProps) {
   useEffect(() => {
     const model = editor?.getModel();
     if (!model) return;
-    const markers = errors?.map((error) => toMarker(model, error, monaco.MarkerSeverity.Error));
+    const markers = errors
+      ?.map((error) =>
+        toMarker(
+          model,
+          error,
+          error.severity === 'warning'
+            ? monaco.MarkerSeverity.Warning
+            : monaco.MarkerSeverity.Error,
+        ),
+      )
+      .filter((marker) => marker !== null);
     monaco.editor.setModelMarkers(model, languageId, markers ?? []);
   }, [editor, errors]);
 

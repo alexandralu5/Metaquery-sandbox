@@ -1,0 +1,105 @@
+@import '../ui/tabs.css';
+
+.mq-result-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 12px;
+  border-bottom: 1px solid #dce5df;
+}
+.mq-workspace .panel .mq-result-header h2 {
+  border-bottom: 0;
+}
+.mq-result-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.mq-table-scroll {
+  max-height: 55vh;
+  overflow: auto;
+}
+.mq-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.mq-table-scroll th {
+  position: sticky;
+  top: 0;
+  background: #f1f6f3;
+  text-align: left;
+  font-weight: 600;
+}
+.mq-table-scroll :is(th, td) {
+  padding: 9px 16px;
+  border-bottom: 1px solid #dce5df;
+  vertical-align: top;
+}
+.mq-table-scroll td {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+.mq-table-scroll td:is([data-type='null'], [data-type='undefined']) {
+  color: #566a63;
+  font-style: italic;
+}
+.mq-table-scroll td[data-type='object'] {
+  white-space: pre-line;
+}
+.mq-result-note {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #566a63;
+}
+.mq-workspace .empty-result {
+  text-align: center;
+  line-height: 1.5;
+}
+.mq-ast {
+  max-height: 60vh;
+  overflow: auto;
+  padding: 12px 16px 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.mq-ast ul {
+  list-style: none;
+  margin: 0 0 0 5px;
+  padding: 0 0 0 14px;
+  border-left: 1px solid #cdd9d4;
+}
+.mq-ast summary {
+  cursor: pointer;
+}
+.mq-ast-leaf {
+  padding-left: 15px;
+}
+.mq-ast-type {
+  font-weight: 600;
+}
+.mq-ast-value {
+  margin-left: 8px;
+  font-family: Consolas, monospace;
+  color: #135fb4;
+  overflow-wrap: anywhere;
+}
+.mq-ast-actions {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.mq-ast-actions button {
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #155945;
+  cursor: pointer;
+}
+.mq-ast-actions button:hover {
+  text-decoration: underline;
+}

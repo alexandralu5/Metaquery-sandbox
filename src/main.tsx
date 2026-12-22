@@ -4,7 +4,7 @@ import App from './App';
 import './standalone.css';
 
 const root = createRoot(document.getElementById('root')!);
-const demo = (import.meta.env.VITE_USE_MOCKS ?? String(import.meta.env.DEV)) === 'true';
+const demo = true;
 
 async function start() {
   if (demo) {

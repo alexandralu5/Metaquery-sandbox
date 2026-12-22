@@ -1,0 +1,22 @@
+.mq-tabs {
+  display: flex;
+  gap: 4px;
+}
+.mq-tabs button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #435b54;
+  cursor: pointer;
+}
+.mq-tabs button:hover {
+  background: #eef4f0;
+}
+.mq-tabs button[aria-selected='true'] {
+  background: #e4f5eb;
+  color: #155945;
+  font-weight: 600;
+}

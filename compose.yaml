@@ -1,11 +1,6 @@
 name: metaquery-sandbox
 services:
   metaquery:
-    build:
-      context: .
-      args:
-        VITE_USE_MOCKS: "${VITE_USE_MOCKS:-true}"
-    environment:
-      API_GATEWAY: "${API_GATEWAY:-http://api-gateway:8080}"
+    build: .
     ports:
       - "127.0.0.1:${METAQUERY_PORT:-8080}:80"
